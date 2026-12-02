@@ -1,16 +1,17 @@
 package com.tienda.config;
 
-import org.springframework.beans.factory.annotation.Value;
+import com.tienda.repository.UsuarioRepository;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
+
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.util.matcher.RegexRequestMatcher;
 
@@ -22,17 +23,28 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    // Usuarios de ejemplo (no permanentes), como pide la clase 9.
+    // Autenticacion de usuarios y roles desde MySQL.
     @Bean
-    public UserDetailsService users(PasswordEncoder encoder,
-            @Value("${techshop.demo-password:Demo2026!}") String password) {
-        UserDetails admin = User.withUsername("juan")
-                .password(encoder.encode(password)).roles("ADMIN").build();
-        UserDetails vendedor = User.withUsername("rebeca")
-                .password(encoder.encode(password)).roles("VENDEDOR").build();
-        UserDetails cliente = User.withUsername("pedro")
-                .password(encoder.encode(password)).roles("USUARIO").build();
-        return new InMemoryUserDetailsManager(admin, vendedor, cliente);
+    public UserDetailsService users(UsuarioRepository usuarioRepository) {
+
+        return username -> {
+
+            var usuario = usuarioRepository.findByUsername(username)
+                .orElseThrow(() ->
+                    new UsernameNotFoundException("Usuario no encontrado."));
+
+            String[] roles = usuario.getRoles().stream()
+                .map(rol -> "USER".equals(rol.getRol())
+                    ? "USUARIO" : rol.getRol())
+                .distinct()
+                .toArray(String[]::new);
+
+            return User.withUsername(usuario.getUsername())
+                .password(usuario.getPassword())
+                .disabled(!usuario.isActivo())
+                .roles(roles)
+                .build();
+        };
     }
 
     @Bean
@@ -54,6 +66,8 @@ public class SecurityConfig {
                     .requestMatchers("/carrito", "/carrito/**").hasAnyRole("ADMIN", "USUARIO")
                     .requestMatchers("/categoria/listado", "/producto/listado", "/consultas/**")
                             .hasAnyRole("ADMIN", "VENDEDOR")
+                    .requestMatchers("/constante/**").hasRole("ADMIN")
+                    .requestMatchers("/usuario_rol/**").hasRole("ADMIN")
                     .anyRequest().authenticated()
                 )
                 .formLogin(login -> login

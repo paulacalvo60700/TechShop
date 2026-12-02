@@ -38,7 +38,22 @@
                         <a class="nav-link" th:href="@{/consultas/listado}">Consultas</a>
                     </li>
                     <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-                        <span class="nav-link">Administración</span>
+                        <div class="dropdown">
+    <a class="nav-link dropdown-toggle" href="#"
+       role="button" data-bs-toggle="dropdown"
+       aria-expanded="false">Administración</a>
+
+    <ul class="dropdown-menu">
+        <li>
+            <a class="dropdown-item"
+               th:href="@{/constante/listado}">Constantes</a>
+        </li>
+        <li>
+            <a class="dropdown-item"
+               th:href="@{/usuario_rol/mantenimiento}">Roles de Usuarios</a>
+        </li>
+    </ul>
+</div>
                     </li>
                     <li class="nav-item" sec:authorize="hasAnyRole('ADMIN','USUARIO')">
 <div id="resultBlock">

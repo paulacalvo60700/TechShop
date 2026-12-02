@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<section th:fragment="asignar" class="container mt-4">
+
+    <h3 class="mb-4">
+        <i class="fa-solid fa-users-gear"></i>
+        Gestion de Roles de Usuarios
+    </h3>
+
+    <div class="card mb-4">
+
+        <div class="card-header bg-primary text-white">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Buscar usuario
+        </div>
+
+        <div class="card-body">
+            <form th:action="@{/usuario_rol/mantenimiento}"
+                  method="get">
+
+                <label class="form-label">Usuario</label>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <input type="text"
+                               name="username"
+                               th:value="${username}"
+                               class="form-control"
+                               placeholder="Nombre de usuario"
+                               required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            Buscar
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-3" th:if="${usuario != null}">
+
+        <div class="col-md-4">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-info text-white">
+                    <i class="fa-solid fa-user"></i> Usuario
+                </div>
+
+                <div class="card-body">
+
+                    <div class="text-center mb-4">
+                        <img th:if="${usuario.rutaImagen != null
+                                    and !usuario.rutaImagen.isEmpty()}"
+                             th:src="${usuario.rutaImagen}"
+                             class="rounded-circle"
+                             width="100" height="100"
+                             alt="Usuario">
+
+                        <i th:if="${usuario.rutaImagen == null
+                                   or usuario.rutaImagen.isEmpty()}"
+                           class="fa-solid fa-circle-user fa-5x text-secondary">
+                        </i>
+                    </div>
+
+                    <p>
+                        <strong>Usuario:</strong>
+                        <span th:text="${usuario.username}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Nombre:</strong>
+                        <span th:text="${usuario.nombre + ' ' + usuario.apellidos}">
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Correo:</strong>
+                        <span th:text="${usuario.correo}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Telefono:</strong>
+                        <span th:text="${usuario.telefono}"></span>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-secondary text-white">
+                    <i class="fa-solid fa-user-check"></i>
+                    Roles del usuario
+                </div>
+
+                <ul class="list-group list-group-flush">
+
+                    <li th:each="rol : ${rolesAsignados}"
+                        class="list-group-item d-flex
+                               justify-content-between align-items-center">
+
+                        <span th:text="${rol.rol}"></span>
+
+                        <form th:action="@{/usuario_rol/eliminar}"
+                              method="post">
+
+                            <input type="hidden" name="username"
+                                   th:value="${usuario.username}">
+
+                            <input type="hidden" name="idRol"
+                                   th:value="${rol.idRol}">
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm"
+                                    aria-label="Revocar rol">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+
+                        </form>
+
+                    </li>
+
+                    <li th:if="${rolesAsignados.isEmpty()}"
+                        class="list-group-item text-muted">
+                        No tiene roles asignados.
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card h-100">
+
+                <div class="card-header bg-success text-white">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Roles disponibles
+                </div>
+
+                <ul class="list-group list-group-flush">
+
+                    <li th:each="rol : ${rolesDisponibles}"
+                        class="list-group-item d-flex
+                               justify-content-between align-items-center">
+
+                        <span th:text="${rol.rol}"></span>
+
+                        <form th:action="@{/usuario_rol/asignar}"
+                              method="post">
+
+                            <input type="hidden" name="username"
+                                   th:value="${usuario.username}">
+
+                            <input type="hidden" name="idRol"
+                                   th:value="${rol.idRol}">
+
+                            <button type="submit"
+                                    class="btn btn-success btn-sm"
+                                    aria-label="Asignar rol">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+
+                        </form>
+
+                    </li>
+
+                    <li th:if="${rolesDisponibles.isEmpty()}"
+                        class="list-group-item text-muted">
+                        No hay roles disponibles.
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

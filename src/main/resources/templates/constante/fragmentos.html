@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<section th:fragment="agregar" class="container py-4">
+
+    <button type="button" class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#agregarConstante">
+        <i class="fa-solid fa-plus"></i> Agregar Constante
+    </button>
+
+    <div class="modal fade" id="agregarConstante" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Agregar Constante</h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"></button>
+                </div>
+
+                <form th:action="@{/constante/guardar}"
+                      th:object="${constante}" method="post">
+
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">Atributo</label>
+                            <input type="text" class="form-control"
+                                   th:field="*{atributo}"
+                                   maxlength="25" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Valor</label>
+                            <input type="text" class="form-control"
+                                   th:field="*{valor}"
+                                   maxlength="150" required>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                                data-bs-dismiss="modal">Cancelar</button>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section th:fragment="listado" class="container mt-3">
+    <div class="row">
+
+        <div class="col-md-9">
+            <div class="card">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Listado de Constantes</h5>
+                </div>
+
+                <div class="card-body">
+                    <div class="table-responsive">
+
+                        <table class="table table-striped align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Atributo</th>
+                                    <th>Valor</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr th:each="c, contador : ${constantes}">
+                                    <td th:text="${contador.count}"></td>
+                                    <td th:text="${c.atributo}"></td>
+                                    <td class="text-break"
+                                        th:text="${c.atributo == 'paypal.client-secret' ? '********' : c.valor}">
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-1 flex-wrap">
+
+                                            <form th:action="@{/constante/eliminar}"
+                                                  method="post"
+                                                  onsubmit="return confirm('Eliminar esta constante?')">
+
+                                                <input type="hidden"
+                                                       name="idConstante"
+                                                       th:value="${c.idConstante}">
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm">
+                                                    <i class="fa-solid fa-trash"></i> Eliminar
+                                                </button>
+                                            </form>
+
+                                            <a class="btn btn-warning btn-sm"
+                                               th:href="@{/constante/modificar/{id}(id=${c.idConstante})}">
+                                                <i class="fa-solid fa-pencil"></i> Actualizar
+                                            </a>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div th:if="${#lists.isEmpty(constantes)}"
+                             class="text-center">
+                            No hay constantes registradas.
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center bg-success text-white">
+                <div class="card-body">
+                    <h5>Total Constantes</h5>
+                    <h3>
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span th:text="${totalConstantes}">0</span>
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section th:fragment="editar" class="container mt-4">
+
+    <div class="card">
+        <div class="card-header">
+            <h5>Actualizar Constante</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form th:action="@{/constante/guardar}"
+                  th:object="${constante}" method="post">
+
+                <input type="hidden" th:field="*{idConstante}">
+
+                <div class="mb-3">
+                    <label class="form-label">Atributo</label>
+                    <input type="text" class="form-control"
+                           th:field="*{atributo}"
+                           maxlength="25" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Valor</label>
+                    <input type="text" class="form-control"
+                           th:field="*{valor}"
+                           maxlength="150" required>
+                </div>
+
+                <a th:href="@{/constante/listado}"
+                   class="btn btn-primary">
+                    <i class="fa-solid fa-arrow-left"></i> Regresar
+                </a>
+
+                <button type="submit" class="btn btn-success">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+</section>
+
+</body>
+</html>

@@ -35,4 +35,11 @@ public class Usuario implements Serializable {
 
     @Column(name = "fecha_modificacion")
     private LocalDateTime fechaModificacion;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "usuario_rol",
+        joinColumns = @JoinColumn(name = "id_usuario"),
+        inverseJoinColumns = @JoinColumn(name = "id_rol"))
+    private java.util.Set<Rol> roles = new java.util.HashSet<>();
+
 }
