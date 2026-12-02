@@ -8,6 +8,12 @@
     <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.css}">
     <link rel="stylesheet" th:href="@{/css/techshop.css}">
     <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+<script th:src="@{/js/rutinas.js}"></script>
+
+<meta name="_csrf" th:content="${_csrf.token}"/>
+<meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+
 </head>
 <body>
 <header th:fragment="header">
@@ -35,8 +41,14 @@
                         <span class="nav-link">Administración</span>
                     </li>
                     <li class="nav-item" sec:authorize="hasAnyRole('ADMIN','USUARIO')">
-                        <a class="nav-link" th:href="@{/carrito}">Carrito</a>
-                    </li>
+<div id="resultBlock">
+    <a th:fragment="botonCarrito"
+       class="btn btn-primary"
+       th:href="@{/carrito/listado}"
+       th:text="${session.totalCarrito == null ? 'Ver carrito' : 'Ver carrito: ₡' + #numbers.formatDecimal(session.totalCarrito,1,'POINT',2,'COMMA')}">
+        Ver carrito
+    </a>
+</div>                    </li>
                 </ul>
                 <!-- Semana 9: login visible solo cuando NO hay sesión. -->
                 <a class="nav-link me-3" sec:authorize="isAnonymous()" th:href="@{/login}">

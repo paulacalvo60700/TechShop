@@ -8,3 +8,21 @@ body { background-color: #fff; color: #212529; }
 .producto-imagen img { max-height: 100%; object-fit: contain; }
 .card { border-radius: 3px; }
 .card-header, .card-footer { border-radius: 0 !important; }
+
+/* Semana 12: impresión de facturas */
+@media print {
+    header, footer, nav, .d-print-none {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+    }
+
+    .factura {
+        width: 100%;
+        max-width: none !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+}
