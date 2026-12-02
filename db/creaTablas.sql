@@ -148,9 +148,9 @@ CREATE TABLE constante (
 -- --- Sección de Inserción de Datos ---
 -- Inserción de usuarios
 INSERT INTO usuario (username,password,nombre, apellidos, correo, telefono,ruta_imagen,activo) VALUES 
-('juan','$2a$10$P1.w58XvnaYQUQgZUCk4aO/RTRl8EValluCqB3S2VMLTbRt.tlre.','Juan', 'Castro Mora',    'juan@example.test',    '4556-8978', '',true),
-('rebeca','$2a$10$GkEj.ZzmQa/aEfDmtLIh3udIH5fMphx/35d0EYeqZL5uzgCJ0lQRi','Rebeca',  'Contreras Mora', 'rebeca@example.test', '5456-8789','',true),
-('pedro','$2a$10$koGR7eS22Pv5KdaVJKDcge04ZB53iMiw76.UjHPY.XyVYlYqXnPbO','Pedro', 'Mena Loria',     'pedro@example.test',      '7898-8936','',true);
+('juan','$2b$10$nbYtGJLaI3nuo41pT0/6huAa62RSMtcKVhzDh7xH29VR.eqqgCEPm','Juan', 'Castro Mora',    'juan@example.test',    '4556-8978', '',true),
+('rebeca','$2b$10$RQQ5T.RJPsw10Bw4Eys28.SABDNTlqlBT0DhhU5ouNjXl6zEm6C3a','Rebeca',  'Contreras Mora', 'rebeca@example.test', '5456-8789','',true),
+('pedro','$2b$10$7hdgVJ4GHdy3Lq314fcTGeFuQ..uw1VVU.An4d1vDVE/TMUpJCW0G','Pedro', 'Mena Loria',     'pedro@example.test',      '7898-8936','',true);
 
 -- Inserción de categorias
 INSERT INTO categoria (descripcion,ruta_imagen,activo) VALUES 
